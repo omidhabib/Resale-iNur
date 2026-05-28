@@ -1,0 +1,263 @@
+
+@font-face {
+	font-family:"Uthman Taha";
+	font-style:normal;
+	font-weight:500;
+	/* arabic_uthmantaha_7 bizim ozellestirdigimiz bir font. seddeli kesra, ceker med harekeleri vs. turkiye mushaf tarzina uygun goruntuluyor
+	ancak android 7.0 ve oncesinde render ederken hata olustugu icin fallback font olarak orjinal osman taha fontunu da ekledik */
+	src: url("../font/arabic_uthmantaha_7.ttf") format('truetype'),
+	     url("../font/KFGQPC Uthman Taha Naskh Regular.ttf") format('truetype');
+}
+
+@font-face {
+	font-family:"Adobe Naskh Medium";
+	font-style:normal;
+	font-weight:500;
+	src: url("../font/AdobeNaskh-Medium.otf") format('opentype');
+}
+@font-face {
+	font-family:"Barla © 072 Aria Script";
+	font-style:normal;
+	font-weight:normal;
+	src: url("../font/Barla 072 Aria Script.ttf") format('truetype');
+}
+@font-face {
+	font-family:Souvenir;
+	font-style:normal;
+	font-weight:bold;
+	src: url("../font/Barla 012 Souvenir Demi BT.ttf") format('truetype');
+}
+
+@font-face {
+	font-family:Souvenir;
+	font-style:italic;
+	font-weight:normal;
+	src: url("../font/souvenir_light_italic_bt.ttf") format('truetype');
+}
+
+@font-face {
+	font-family:Souvenir;
+	font-style:italic;
+	font-weight:bold;
+	src: url("../font/souvenir_demi_italic_bt.ttf") format('truetype');
+}
+
+@font-face {
+	font-family:Souvenir;
+	font-style:oblique;
+	font-weight:normal;
+	src : url("../font/souvenir_light_bt.ttf") format('truetype');
+}
+
+@font-face {
+	font-family:Souvenir;
+	font-style:normal;
+	font-weight:normal;
+	src : url("../font/souvenir_light_bt.ttf") format('truetype');
+}
+
+body, div, dl, dt, dd, h1, h2, h3, h4, h5, h6, p, pre, code, blockquote {
+	margin:0;
+	padding:0;
+	border-width:0;
+}
+
+body, body.gunduz {
+	-epub-hyphens:auto;
+	/*background-image: url("../css/BG.png");*/
+    background-color: #F0E8D1;
+	background-repeat: repeat;
+}
+
+body.gece {
+    background-image: none;
+    background-color: black;
+    -webkit-filter: invert(100%);
+    filter: invert(100%);
+}
+
+body {
+    padding: 5px;
+}
+
+
+hr.sayfaAralik  {
+    border-top-style: solid;
+    border-top-width: 1px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-bottom-style: unset;
+}
+
+.highlighted {
+	background-color: bisque;
+}
+
+@page {
+	margin : 0px 0px 0px 0px;
+}
+
+p.Paragraf.Baslik {
+	color:#000000;
+	font-family:"Uthman Taha", sans-serif;
+	font-size:1.5em;
+	font-style:normal;
+	font-variant:normal;
+	font-weight:bold;
+	line-height:1.7;
+	text-align:center;
+	text-decoration:none;
+}
+p.Paragraf {
+	color:#000000;
+	font-family:"Uthman Taha", serif;
+	font-size:1em;
+	font-style:normal;
+	font-variant:normal;
+	font-weight:normal;
+	line-height:1.7;
+	page-break-after:auto;
+	page-break-before:auto;
+    direction: rtl;
+	text-decoration:none;
+}
+
+
+span.Nesih_dahili {
+	color:#e11b22;
+	font-family:"Uthman Taha", serif;
+	font-size:1.2em;
+	font-style:normal;
+	font-weight:500;
+    line-height:1.7;
+}
+
+p.Paragraf.Ayet, span.Ayet {
+    display:block;
+	color:#e80003;
+	font-family:"Uthman Taha", serif;
+	font-size:1.2em;
+	font-style:normal;
+	font-variant:normal;
+	line-height:1.7;
+	text-align:center;
+	text-decoration:none;
+	text-transform:none;
+}
+
+p.Paragraf.Hasiye, span.Hasiye {
+	font-style:italic;
+	color: green;
+	/*font-weight:bold;*/
+}
+p.Paragraf.Bold, span.Bold {
+	font-style:normal;
+	font-weight:bold;
+}
+
+p.Paragraf.Orta {
+	text-align: center;
+}
+
+
+.Bold-Italic {
+	font-style:italic;
+	font-weight:bold;
+}
+
+.Kırmızı {
+	color:#e31f26;
+}
+
+
+.bookmarkButton {
+    background-image: url("../css/bookmark_ribbon.png");
+    background-repeat: no-repeat;
+    background-size:    32px 32px;
+    font-family:Souvenir, serif;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    /*width: auto;*/
+    padding: 10px 32px;
+    margin-bottom: 10px;
+    height: 40px;
+    color: white;
+    font-style:italic;
+    /*background-color: Transparent;*/
+    background-color: #c62828;
+    border: none;
+    /*overflow: hidden;*/
+    outline:none;
+    /*width: 64px;*/
+}
+
+span.Mavi {
+	color:#0094d9;
+}
+
+
+span.Yesil {
+	color:green;
+}
+
+
+span.Yatık, p.Yatık {
+	font-family:Souvenir, serif;
+	font-style:italic;
+	font-weight:normal;
+}
+span.Yatık-kırmızı, p.Yatık-kırmızı {
+	color:#e31f26;
+	font-family:Souvenir, serif;
+	font-style:italic;
+	font-weight:normal;
+}
+
+
+.bookmarkButton {
+    background-image: url("../css/bookmark_ribbon.png");
+    background-repeat: no-repeat;
+    background-size:    32px 32px;
+    font-family:Souvenir, serif;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    /*width: auto;*/
+    padding: 10px 32px;
+    margin-bottom: 10px;
+    margin-top:10px;
+    height: 40px;
+    color: white;
+    font-style:italic;
+    /*background-color: Transparent;*/
+    background-color: #c62828;
+    border: none;
+    /*overflow: hidden;*/
+    outline:none;
+    /*width: 64px;*/
+}
+
+a.pageNumber {
+    font-family: Souvenir, serif;
+}
+
+table#mergedTable {
+	max-width: 100%;
+	width: 100%;
+	border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 150px;
+}
+
+table#mergedTable tr.sayfaAralik {
+	border-top: thin solid black;
+	padding-top: 10px;
+}
+
+table#mergedTable tr td {
+	vertical-align: top;
+	padding-left: 10px;
+	padding-right: 10px;
+	padding-bottom: 5px;
+}

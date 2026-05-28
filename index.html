@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="کتابخانه فارسی رسائل النور برای مطالعه آثار بدیع‌الزمان سعید نورسی">
+    <title>رسائل النور فارسی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="منوی اصلی">
+        <div class="brand-panel">
+          <button class="menu-toggle" type="button" aria-label="منو">☰</button>
+          <div>
+            <strong>رسائل النور</strong>
+            <span>کتابخانه فارسی</span>
+          </div>
+        </div>
+        <nav>
+          <a href="#" class="nav-item active">
+            <span class="icon">▦</span>
+            <span>کتابخانه</span>
+          </a>
+          <a href="#" class="nav-item" id="aboutNavLink">
+            <span class="icon">ⓘ</span>
+            <span>درباره ما</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">✉</span>
+            <span>تماس با ما</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">↗</span>
+            <span>اشتراک‌گذاری</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">☁</span>
+            <span>برنامه اندروید</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">●</span>
+            <span>برنامه iOS</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar">
+          <div class="nur-particles">
+            <span class="nur-particle" style="--left: 20%; --size: 5px; --duration: 8s; --delay: 0s;"></span>
+            <span class="nur-particle" style="--left: 40%; --size: 7px; --duration: 12s; --delay: -3s;"></span>
+            <span class="nur-particle" style="--left: 60%; --size: 4px; --duration: 10s; --delay: -6s;"></span>
+            <span class="nur-particle" style="--left: 80%; --size: 6px; --duration: 14s; --delay: -2s;"></span>
+          </div>
+          <div class="topbar-brand">
+            <div class="logo-glow-ring"></div>
+            <img src="assets/simge/682ca990-f2f0-4217-9c17-ebdb7f1e612f.png" alt="لوگو" class="topbar-logo">
+          </div>
+          <div class="title-wrap">
+            <div class="esma-left">
+              <span class="esma-name" style="--delay: 0s;">الرحمن</span>
+              <span class="esma-name" style="--delay: 4s;">الرحيم</span>
+              <span class="esma-name" style="--delay: 8s;">الهادي</span>
+            </div>
+            <div class="title-center">
+              <button class="tiny-control" id="topPrev" type="button" aria-label="صفحه قبل">‹</button>
+              <h1>رسائل النور فارسی</h1>
+              <button class="tiny-control" id="topNext" type="button" aria-label="صفحه بعد">›</button>
+            </div>
+            <div class="esma-right">
+              <span class="esma-name" style="--delay: 2s;">النور</span>
+              <span class="esma-name" style="--delay: 6s;">الحكيم</span>
+              <span class="esma-name" style="--delay: 10s;">العدل</span>
+            </div>
+          </div>
+          <a class="back-link" id="backLink" href="#" style="display: none;">↩ بازگشت</a>
+        </header>
+
+        <section class="content-area">
+          <div id="shelfView">
+            <div class="shelf-head">
+              <div>
+                <p>کتابخانه فارسی</p>
+                <h2>آثار فارسی رسائل النور</h2>
+              </div>
+              <span id="bookCount"></span>
+            </div>
+
+            <div class="library-toolbar">
+              <input id="searchInput" type="search" placeholder="جستجو در کتاب‌ها..." autocomplete="off">
+              <select id="categorySelect" aria-label="فیلتر کتاب‌ها">
+                <option value="all">همه کتاب‌ها</option>
+                <option value="major">کتاب‌های بزرگ</option>
+                <option value="small">رساله‌های کوچک</option>
+              </select>
+            </div>
+
+            <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+            <p class="empty-state" id="emptyState" hidden>کتابی پیدا نشد.</p>
+          </div>
+
+          <div class="reader-view" id="readerView" hidden>
+            <aside class="reader-tools" aria-label="ابزار مطالعه">
+              <div class="reader-tools-head">
+                <strong>منو</strong>
+              </div>
+              <button type="button" id="toggleToc">☰ فهرست</button>
+              <button type="button" id="fullscreenButton">⛶ تمام صفحه</button>
+              <label class="day-night">
+                <span>روز</span>
+                <input id="nightToggle" type="checkbox">
+              </label>
+              <div class="tool-section">اندازه متن</div>
+              <div class="font-actions">
+                <button type="button" id="fontIncrease" aria-label="بزرگ‌تر">⊞</button>
+                <button type="button" id="fontDecrease" aria-label="کوچک‌تر">⊟</button>
+              </div>
+              <div class="tool-section">پیمایش</div>
+              <button type="button" id="prevSection">صفحه قبل</button>
+              <button type="button" id="nextSection">صفحه بعد</button>
+              <div class="tool-section">اشتراک</div>
+              <button type="button" id="shareButton">↗ اشتراک‌گذاری</button>
+            </aside>
+            <iframe id="bookFrame" title="متن کتاب"></iframe>
+            <aside class="toc-panel" aria-label="فهرست کتاب">
+              <div class="toc-head">
+                <strong>فهرست</strong>
+                <button type="button" id="closeTocBtn" class="close-toc-btn" aria-label="بستن">✕</button>
+                <span id="readerProgress"></span>
+              </div>
+              <div class="page-jump">
+                <input id="pageInput" type="number" min="1" placeholder="شماره صفحه">
+                <button type="button" id="goPage" aria-label="رفتن به صفحه">➜</button>
+              </div>
+              <div class="toc-tree" id="tocTree"></div>
+            </aside>
+            <button class="toc-rail" id="tocRail" type="button">فهرست</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- About Us Modal -->
+    <div id="aboutModal" class="modal" hidden>
+      <div class="modal-overlay"></div>
+      <div class="modal-card">
+        <header class="modal-header">
+          <h2>درباره ما | درباره توسعه‌دهنده</h2>
+          <button id="closeAboutBtn" class="close-modal-btn" aria-label="بستن">✕</button>
+        </header>
+        <div class="modal-body">
+          <div class="developer-profile">
+            <div class="developer-avatar">OH</div>
+            <h3>امید حبیبی (Omid Habibi)</h3>
+            <p class="developer-title">توسعه‌دهنده نرم‌افزار و خالق پلتفرم</p>
+            <a href="https://www.linkedin.com/in/omid-habibi-09352b326" target="_blank" class="linkedin-btn">
+              <span class="icon">🔗</span> ارتباط در لینکدین (LinkedIn)
+            </a>
+          </div>
+          <hr class="modal-divider">
+          <div class="project-info">
+            <h4>درباره پروژه رسائل النور فارسی</h4>
+            <p>این پروژه یک کتابخانه دیجیتال پیشرفته، سریع و کاربرپسند برای آثار بدیع‌الزمان سعید نورسی (رسائل النور) به زبان فارسی است. هدف ما فراهم کردن بهترین و باکیفیت‌ترین تجربه مطالعه دیجیتال (با پشتیبانی کامل از RTL، حالت شب و روز، فونت‌های بهینه و فهرست پیشرفته) برای پژوهشگران و علاقه‌مندان در سراسر جهان است.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
